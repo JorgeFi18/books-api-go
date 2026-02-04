@@ -1,0 +1,52 @@
+### Variables
+@host = http://localhost:8080
+
+### 1. Obtener todos los libros (Inicialmente vacío)
+GET {{host}}/books
+Accept: application/json
+
+### 2. Crear el primer libro (El Quijote)
+POST {{host}}/books
+Content-Type: application/json
+
+{
+  "title": "Don Quijote de la Mancha",
+  "author": "Miguel de Cervantes"
+}
+
+### 3. Crear el segundo libro (El Principito)
+POST {{host}}/books
+Content-Type: application/json
+
+{
+  "title": "El Principito",
+  "author": "Antoine de Saint-Exupéry"
+}
+
+### 4. Obtener un libro por ID (ID 1)
+GET {{host}}/books/1
+Accept: application/json
+
+### 5. Actualizar un libro (Corregir título de ID 1)
+PUT {{host}}/books/1
+Content-Type: application/json
+
+{
+  "title": "Don Quijote (Edición Especial)",
+  "author": "Miguel de Cervantes Saavedra"
+}
+
+### 6. Intentar actualizar un ID que no existe (Debería dar error)
+PUT {{host}}/books/999
+Content-Type: application/json
+
+{
+  "title": "Fantasma",
+  "author": "Nadie"
+}
+
+### 7. Borrar el libro (ID 1)
+DELETE {{host}}/books/1
+
+### 8. Verificar que se borró (Debería dar 404 o null)
+GET {{host}}/books/1
